@@ -1,0 +1,21 @@
+# 好机友热点站 · opencode Go LLM 代理叠加层
+# 与 docker-compose.yml 一起使用：
+#   docker compose -f docker-compose.yml -f docker-compose.llmproxy.yml up -d --build
+# 代理为 AIHOT 的 LLM 客户端注入 opencode Go 强制要求的 x-opencode-session 头。
+services:
+  llm-proxy:
+    build: ./deploy/haojay-proxy
+    image: aihot-llmproxy
+    restart: unless-stopped
+    environment:
+      OPENCODE_API_KEY: ${OPENCODE_API_KEY}
+      OPENCODE_BASE_URL: ${OPENCODE_BASE_URL:-https://opencode.ai/inference/go/openai/v1}
+      PROXY_PORT: "8317"
+      PROXY_HOST: "0.0.0.0"
+    expose:
+      - "8317"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8317/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

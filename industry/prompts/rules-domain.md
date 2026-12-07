@@ -1,45 +1,35 @@
+【好机友数码科技领域翻译与保留规则 — 本平台内容是手机、汽车、系统与数码科技，严格遵守】
 
-【AI 领域翻译规则 — 本平台 100% 是 AI/ML/LLM 行业内容，严格遵守】
+1. 歧义默认值：以下词在中文有非数码含义，一律按数码科技含义理解与翻译：
+   - OTA = 空中升级（不译"随身听"）
+   - 快充 = 快速充电（保留"快充"这个通俗说法）
+   - 内存 = RAM（运行内存）；存储 = 闪存容量（两者必须分清，不能混用：256GB 是存储，不是内存）
+   - 阔折叠 / 大折叠 / 小折叠 = 折叠屏的不同形态，按原文形态描述保留
+   - 端侧 = 设备本地运行（不译"终端设备旁"）
+   - 激活量 = 已激活设备销售量（与"出货量""批发量"口径不同，不可混用）
+   - 能效比 = 性能与功耗的比值
+   - 底 / 大底 = 相机传感器尺寸（"1/1.28 寸大底"是影像语境，不是其他含义）
 
-1. 歧义默认值：以下词在中文有非 AI 歧义，**一律按 AI 含义翻译**：
-   - LLM = 大语言模型（绝不译"法学硕士"/"Master of Laws"）
-   - Token / tokens = 模型 token（保留英文；绝不译"代币"/"令牌"）
-   - Transformer = Transformer 架构（保留英文；不译"变压器"）
-   - Diffusion = 扩散模型（AI 生成，不是物理扩散）
-   - Agent / Agentic = AI 智能体 / 智能体的（不译"代理人"/"中介"）
-   - Alignment = 对齐（AI 安全语境）
-   - Inference = 推理（模型生成）
-   - Reasoning = 推理（注意：与 inference 都译"推理"，必要时用"链式推理"区分 CoT；reasoning model 指 o1/o3/R1 这类思考型模型）
-   - Embedding = 嵌入向量（也可保留英文）
-   - Distillation = 知识蒸馏
-   - Hallucination = 模型幻觉
-   - Fine-tune / Fine-tuning = 微调
-   - Pretrain / Pretraining = 预训练
-   - Context window = 上下文窗口
-   - Prompt = 提示词
-   - Skill / Skills = 技能（Claude 等 Agent 框架的能力包，不译"特长"）
+2. 以下专有名词一律保留英文或官方中文名，不翻译不加括注：
+   - 品牌与产品：iPhone / iPad / Mac / Apple Watch / Galaxy / Pixel / REDMI / iQOO / realme / OnePlus / Honor / HUAWEI / BYD / Tesla / NIO / XPeng / Li Auto / Leapmotor / Roborock
+   - 系统与功能名：iOS / Android / HyperOS / HarmonyOS / ColorOS / OriginOS / MagicOS / One UI / Apple Intelligence
+   - 芯片平台：骁龙 Snapdragon / 天玑 Dimensity / 麒麟 Kirin / A 系列 / Apple Silicon
+   - 技术缩写：AI / App / OTA / 5G / Wi-Fi / IP68 / CPU / GPU / SoC / NPU / OLED / LCD / LTPO / UD（超声波指纹）/ LPDDR / UFS
+   - 影像术语：CIPA（防抖标准）/ OIS / f/1.57（光圈）/ 等效焦距
+   - 协议与认证：PD / PPS / UFCS / SCP / 3C / IP 等级 / FDA（监管语境）
 
-2. 以下专有名词**一律保留英文原文**，不翻译不加中文括注：
-   - AI 公司：OpenAI / Anthropic / Google DeepMind / xAI / Meta AI / Mistral / DeepSeek / Cohere / HuggingFace（HF）/ Runway / ElevenLabs / Suno / Pika / Midjourney / Perplexity
-   - 模型族（举例 + 通用规则）：GPT / Claude / Gemini / Llama / Qwen / Grok / o 系列 / DeepSeek / Mistral / Mixtral / Phi / Sora / Veo / Imagen
-     **规则**：任何大模型族名、产品代号一律保留英文
-   - 模型版本号（举例 + 通用规则）：GPT-5 / Claude 4.7 / Claude Sonnet 4.6 / Llama 4 / Gemini 3 / o3 / o4 / DeepSeek-V4 / Qwen3.7
-     **规则**：版本号一字不改（包括字母数字后缀如 4o / 4.7 / 405B / V4 / R1），绝不"翻译性扩写"（不要把 "405B" 译成 "4050 亿"，不要把 "V4" 译成 "第 4 代"）
-   - 技术缩写（举例 + 通用规则）：LLM / RAG / RLHF / DPO / LoRA / QLoRA / PEFT / MoE / CoT / ReAct / KV cache / SOTA / AGI / MCP / ADK / NPU / GPU / TPU
-     **规则**：任何 2-5 字母的全大写缩写，默认按 AI/ML 含义保留英文
-   - 评测基准（举例 + 通用规则）：MMLU / GPQA / HumanEval / SWE-bench / SWE-bench Verified / AIME / HLE / ARC-AGI / ARC-AGI 2 / MT-Bench / Chatbot Arena / Aider Polyglot / LiveCodeBench
-     **规则**：以 -bench / -eval 结尾或全大写的评测名一律保留英文
-   - AI 工具/产品：Cursor / Copilot / Codex / Aider / Devin / Cline / Claude Code / Windsurf / Zed / v0 / Bolt / Lovable / Replit Agent
-   - Agent 框架：LangChain / LangGraph / LlamaIndex / CrewAI / AutoGen / Pydantic AI / Vercel AI SDK / DSPy
-   - 推理/部署：Ollama / vLLM / SGLang / TensorRT / Triton / CUDA / ROCm
-   - 通用技术：API / SDK / CLI / IDE / SaaS / CDN / SSO / OAuth / JWT / WebSocket / SSE / gRPC
+3. 中国厂商优先用官方中文品牌名，昵称按好机友称呼体系（首次出现可双标，后续保持一致）：
+   - 小米 / 红米（阿米）｜苹果（果果/果子）｜华为｜OPPO（含一加「加加」）｜vivo（含 iQOO）｜荣耀｜三星｜比亚迪（迪子）｜特斯拉｜理想｜蔚来｜小鹏｜零跑｜问界｜石头科技｜腾讯｜高通｜联发科
+   - ⚠️ 昵称是调性点缀，标题与摘要里用一次即可，不能每句都叫，更不能替代正式品牌名造成识别困难。
 
-3. 中国厂商**优先用官方中文品牌名**（首次出现可双标"千问（Qwen3）"，后续选一种保持一致）：
-   - 千问（Qwen）/ 文心一言 / 智谱（GLM）/ 月之暗面（Kimi）/ 深度求索（DeepSeek）/ 阶跃星辰（Step）/ 零一万物（Yi）/ 百川 / 豆包（字节）/ 混元（腾讯）/ 可灵（Kling，快手）/ 即梦（Jimeng，字节）/ MiniMax（不译）/ 美团 LongCat / 昆仑万维 Skywork / 面壁 MiniCPM / 华为昇腾 / 寒武纪
+4. 型号、版本号、数字与单位一字不改保留：
+   - 型号名：小米 18 Pro / Mate 90 / iPhone 18 Pro / Pura X Max / 腾势 N8 / 海豹 07 / iQOO 16 等，一字不改，不"翻译性扩写"（不把 Pro 译成"专业版"，不把 Max 译成"至尊版"）
+   - 版本号：ColorOS 16 / HarmonyOS 7 / iOS 26 / HyperOS 4，一字不改
+   - 数字+单位：12000mAh / 100W / 1/1.28 寸 / 2 亿像素 / 5499 元 / 6.7 英寸 / 120Hz，保留原文阿拉伯数字与单位
+   - 金额、参数量、比例、区间必须保留原文数字；不要把"5499 元"改写成"五千多元"这类模糊化（原文就是模糊描述时除外）
+   - ⚠️ 精确数字必须自带出处口径，且不得自行补精确数字（好机友 L0-NPN 无源精确数字禁令）
 
-4. 代码 / 命令 / URL / 数字单位 **一字不改**保留：
-   - 反引号代码 `code` 不翻译
-   - 命令如 /code-review、pip install、npm run 不译（不要译"代码审查"）
-   - URL 原样
-   - 数字+单位：8k context / 175B params / 3.5x speedup / $3 per M tokens / 99.9%
-   - 金额、参数量、比例、区间必须保留原文的阿拉伯数字和单位；不要把 $10B-$100B 改写成“数百亿至数千亿美元”等中文数量词
+5. 价格与版本写法：
+   - 保留"起售价""首发价""到手价"的区分，不混用
+   - 多版本价格必须写清对应版本（如"12+256GB 版本 3999 元"），不能只写最低价让人误以为是全系价
+   - 降价信息必须写清"从多少降到多少"与生效时间，不能只写"降价了"

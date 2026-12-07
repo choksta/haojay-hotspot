@@ -1,0 +1,6 @@
+# 一键脚本与部署文件必须在 VPS（Linux）上保持 LF 行尾，否则 bash 执行会报 $'\r' 错误
+deploy/install.sh text eol=lf
+deploy/haojay-proxy/server.mjs text eol=lf
+deploy/haojay-proxy/Dockerfile text eol=lf
+docker-compose.llmproxy.yml text eol=lf
+*.sh text eol=lf

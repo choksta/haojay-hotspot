@@ -1305,7 +1305,7 @@ function searchPoolCorpus(c: Corpus, opts: Parameters<typeof searchPoolIds>[1]) 
 }
 
 const PUBLIC_CATEGORY_MAP = new Map<PublicApiCategoryKey, ReadonlySet<string>>(
-  (["ai-models", "ai-products", "industry", "paper", "tip", "opinion"] as const).map((pubCat) => [
+  (["phone", "auto", "industry", "home", "os", "opinion"] as const).map((pubCat) => [
     pubCat,
     new Set(CATEGORY_KEYS.filter((k) => toPublicApiCategory(k) === pubCat)),
   ]),

@@ -108,8 +108,8 @@ test("a few Han characters in a long English body do not make it Chinese", () =>
 });
 
 test("displayTag maps slash tags to clean labels, hides internal filter tags, and keeps ordinary tags", () => {
-  assert.equal(displayTag("开源/仓库"), "开源");
-  assert.equal(displayTag("部署/工程"), "工程部署");
-  assert.equal(displayTag("非AI/通用工具"), null);
-  assert.equal(displayTag("OpenAI"), "OpenAI");
+  assert.equal(displayTag("互联网现象"), "现象");
+  assert.equal(displayTag("政策国标"), "政策");
+  assert.equal(displayTag("销量数据"), "数据");
+  assert.equal(displayTag("新机发布"), "新机发布");
 });
