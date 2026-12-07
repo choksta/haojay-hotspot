@@ -45,7 +45,7 @@ export async function extractFromUrl(url: string, subject: string, rules: PageRu
     const type = res.headers.get("content-type") ?? "";
     if (res.status === 200 && /^(?:text\/plain|text\/markdown|text\/x-(?:diff|patch))\b/i.test(type)) {
       const text = res.text().trim();
-      if (text.length < MIN_BODY_CHARS) return null;
+      if (text.length < (rules.minBodyChars ?? MIN_BODY_CHARS)) return null;
       assertPageContent("", text);
       return { html: `<pre>${escapeXml(text)}</pre>`, text, images: [], via: "text" };
     }
@@ -67,7 +67,7 @@ export async function extractFromUrl(url: string, subject: string, rules: PageRu
     const page = await jinaRead(target.href, { purpose: "body_fallback", subject, removeSelector: extra ? `${PAGE_CHROME},${extra}` : PAGE_CHROME });
     const html = markdownBody(page.markdown, url);
     const text = stripTags(html);
-    if (text.length < MIN_BODY_CHARS) return null;
+    if (text.length < (rules.minBodyChars ?? MIN_BODY_CHARS)) return null;
     return { html, text, images: [], via: "jina" };
   } catch (error) {
     if (error instanceof BudgetExceededError || error instanceof UnavailablePageError) return null;

@@ -157,10 +157,14 @@ export interface PageRules {
   acceptLanguage?: string;
   /** A source's text alternate, such as a commit's .patch; the article keeps its original URL. */
   bodyUrlSuffix?: string;
+  /** CSS selector for the article container when Readability cannot score a short page on its own. */
+  bodySelector?: string;
+  /** Shortest body this source accepts; defaults to MIN_BODY_CHARS. */
+  minBodyChars?: number;
 }
 
 export const pageRules = (config: SourceRow["config"]): PageRules =>
-  ({ utcOffset: articleUtcOffset(config), preserve: config.detail?.preserve, acceptLanguage: config.acceptLanguage, bodyUrlSuffix: config.detail?.bodyUrlSuffix });
+  ({ utcOffset: articleUtcOffset(config), preserve: config.detail?.preserve, acceptLanguage: config.acceptLanguage, bodyUrlSuffix: config.detail?.bodyUrlSuffix, bodySelector: config.detail?.bodySelector, minBodyChars: config.detail?.minBodyChars });
 
 type Doc = ReturnType<typeof parseHTML>["document"];
 type El = NonNullable<ReturnType<Doc["querySelector"]>>;
@@ -735,6 +739,14 @@ export function readableDocument(document: Doc, url: string, rules: PageRules = 
   if (isVideoPageUrl(url)) return null;
   const date = pagePublicationDate(document, rules.utcOffset);
   const declared = declaredCover(document, url);
+  // Some publishers' short news pages give Readability no scoring signal: it picks the footer or
+  // nothing at all. A source can name the article container; keep that subtree and let the same
+  // sanitising and Readability pass run on it.
+  if (rules.bodySelector) {
+    const selected = document.querySelector(rules.bodySelector);
+    if (!selected) return null;
+    document.body.innerHTML = selected.outerHTML;
+  }
   try {
     const base = document.createElement("base");
     base.setAttribute("href", url);
@@ -758,11 +770,12 @@ export function readableDocument(document: Doc, url: string, rules: PageRules = 
   unwrapFigureBoxes(document);
   // A document theme is not an article candidate: names such as "header-dark" can discard the root.
   document.documentElement.removeAttribute("class");
-  const article = new Readability(document as unknown as ConstructorParameters<typeof Readability>[0], { charThreshold: MIN_BODY_CHARS, keepClasses: false }).parse();
+  const minChars = rules.minBodyChars ?? MIN_BODY_CHARS;
+  const article = new Readability(document as unknown as ConstructorParameters<typeof Readability>[0], { charThreshold: minChars, keepClasses: false }).parse();
   if (!article?.content) return null;
   const clean = trimTrailingChrome(sanitizeBody(withoutScreenReaderLinkText(article.content), url));
   const text = stripTags(clean);
-  if (text.length < MIN_BODY_CHARS) return null;
+  if (text.length < minChars) return null;
   try { assertPageContent(article.title ?? "", text); }
   catch (error) {
     if (error instanceof UnavailablePageError) return null;

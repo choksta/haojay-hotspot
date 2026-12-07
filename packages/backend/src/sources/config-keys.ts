@@ -34,7 +34,7 @@ const NESTED: Record<string, string[]> = {
   minNumeric: ["path", "min"],
   detail: [
     "maxFetches", "publishedAtSelector", "publishedAtRegex", "publishedAtUtcOffset", "publishedAtAuthoritative", "upgradeDatePrecision",
-    "titleSelector", "titleRegex", "titleAuthoritative", "summarySelector", "preserve", "bodyUrlSuffix",
+    "titleSelector", "titleRegex", "titleAuthoritative", "summarySelector", "preserve", "bodyUrlSuffix", "bodySelector", "minBodyChars",
   ],
 };
 
@@ -80,6 +80,8 @@ export function unsupportedConfig(kind: SourceRow["kind"], config: Record<string
     else if (NESTED[key] && value && typeof value === "object") {
       for (const sub of Object.keys(value)) if (!NESTED[key]!.includes(sub)) out.push(`${key}.${sub}`);
       if (key === "detail" && "preserve" in value && !preserveRules((value as { preserve: unknown }).preserve)) out.push("detail.preserve");
+      if (key === "detail" && "bodySelector" in value && (typeof (value as { bodySelector: unknown }).bodySelector !== "string" || !(value as { bodySelector: string }).bodySelector.trim())) out.push("detail.bodySelector");
+      if (key === "detail" && "minBodyChars" in value && (typeof (value as { minBodyChars: unknown }).minBodyChars !== "number" || !Number.isInteger((value as { minBodyChars: number }).minBodyChars) || (value as { minBodyChars: number }).minBodyChars < 1)) out.push("detail.minBodyChars");
     }
   }
   return out;

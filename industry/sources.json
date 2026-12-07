@@ -7,6 +7,10 @@
       "kind": "rss",
       "config": {
         "feedUrl": "https://www.ithome.com/rss/",
+        "detail": {
+          "bodySelector": "#paragraph",
+          "minBodyChars": 80
+        },
         "_aihot": {
           "initialBackfillLimit": 8
         }
