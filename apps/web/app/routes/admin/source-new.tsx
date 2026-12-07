@@ -28,6 +28,8 @@ export default function NewSource() {
   const [error, setError] = useState<string | null>(null);
   const [preview, setPreview] = useState<AdminSourcePreview | null>(null);
   const [duplicate, setDuplicate] = useState<{ id: string; name: string } | null>(null);
+  const [siteUrl, setSiteUrl] = useState("");
+  const [discovering, setDiscovering] = useState(false);
 
   const parsed = () => {
     try {
@@ -95,6 +97,32 @@ export default function NewSource() {
                 </label>
               ))}
             </div>
+          </div>
+          <div className="mt-4 rounded-card bg-ink-1/5 px-4 py-4 ring-1 ring-ink-4/20">
+            <Field label="从网址自动填写" hint="粘贴网站首页，自动探测它的 RSS 并填好下面的配置；不想用就直接手动填配置">
+              <div className="flex gap-2">
+                <Input value={siteUrl} onChange={(e) => setSiteUrl(e.target.value)} placeholder="https://sspai.com" onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); (e.currentTarget.parentElement?.querySelector("button") as HTMLButtonElement)?.click(); } }} />
+                <Button
+                  tone="primary"
+                  busy={discovering || pending === "discover"}
+                  disabled={!siteUrl.trim()}
+                  onClick={async () => {
+                    setDiscovering(true);
+                    setError(null);
+                    const r = await run<{ feedUrl: string; name: string; id: string; count: number; via: "link" | "guess" }>(
+                      "POST", "/api/admin/sources/discover", { url: siteUrl.trim() }, { label: "discover", revalidate: false },
+                    );
+                    setDiscovering(false);
+                    if (!r) return;
+                    setConfig(JSON.stringify({ feedUrl: r.feedUrl, _aihot: { initialBackfillLimit: 8 } }, null, 2));
+                    if (!form.name) setForm({ ...form, name: r.name, id: r.id });
+                    setPreview(null);
+                  }}
+                >
+                  自动探测
+                </Button>
+              </div>
+            </Field>
           </div>
           <div className="mt-4">
             <Field label="采集配置（JSON）">
