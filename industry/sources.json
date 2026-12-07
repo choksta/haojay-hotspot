@@ -7,15 +7,20 @@
       "kind": "rss",
       "config": {
         "feedUrl": "https://www.ithome.com/rss/",
-        "_aihot": { "initialBackfillLimit": 8 }
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
       },
       "tier": "T2",
       "_daily_skill_tier": "T1（科技日报口径：含厂商公告原文，跨源去重优先级最高）",
       "owner_entity_id": null,
       "participation_mode": "editorial",
       "interval_minutes": 60,
-      "tags": ["媒体", "一手快讯"],
-      "site_fulltext": false,
+      "tags": [
+        "媒体",
+        "一手快讯"
+      ],
+      "site_fulltext": true,
       "syndicate_fulltext": false
     },
     {
@@ -24,15 +29,21 @@
       "kind": "rss",
       "config": {
         "feedUrl": "https://rss.mydrivers.com/Rss.aspx?Tid=1",
-        "_aihot": { "initialBackfillLimit": 8 }
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
       },
       "tier": "T2",
       "_daily_skill_tier": "T2（科技日报口径：快讯二手为主，最需交叉验证）",
       "owner_entity_id": null,
       "participation_mode": "editorial",
       "interval_minutes": 60,
-      "tags": ["媒体", "快讯", "二手需交叉验证"],
-      "site_fulltext": false,
+      "tags": [
+        "媒体",
+        "快讯",
+        "二手需交叉验证"
+      ],
+      "site_fulltext": true,
       "syndicate_fulltext": false
     },
     {
@@ -41,15 +52,20 @@
       "kind": "rss",
       "config": {
         "feedUrl": "https://www.anzhuo.cn/feed",
-        "_aihot": { "initialBackfillLimit": 8 }
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
       },
       "tier": "T2",
       "_daily_skill_tier": "T1_5（科技日报口径：深度评测机构，导购密度高已由排除规则处理）",
       "owner_entity_id": null,
       "participation_mode": "editorial",
       "interval_minutes": 60,
-      "tags": ["媒体", "评测"],
-      "site_fulltext": false,
+      "tags": [
+        "媒体",
+        "评测"
+      ],
+      "site_fulltext": true,
       "syndicate_fulltext": false
     },
     {
@@ -58,15 +74,23 @@
       "kind": "rss",
       "config": {
         "feedUrl": "https://www.apple.com.cn/newsroom/rss-feed.rss",
-        "publisherUrlPrefixes": ["https://www.apple.com.cn/newsroom/"],
-        "_aihot": { "initialBackfillLimit": 8 }
+        "publisherUrlPrefixes": [
+          "https://www.apple.com.cn/newsroom/"
+        ],
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
       },
       "tier": "T1",
       "owner_entity_id": "apple",
       "participation_mode": "editorial",
       "interval_minutes": 120,
-      "tags": ["官方", "手机", "电脑"],
-      "site_fulltext": false,
+      "tags": [
+        "官方",
+        "手机",
+        "电脑"
+      ],
+      "site_fulltext": true,
       "syndicate_fulltext": false
     },
     {
@@ -75,15 +99,22 @@
       "kind": "rss",
       "config": {
         "feedUrl": "https://www.apple.com/newsroom/rss-feed.rss",
-        "publisherUrlPrefixes": ["https://www.apple.com/newsroom/"],
-        "_aihot": { "initialBackfillLimit": 8 }
+        "publisherUrlPrefixes": [
+          "https://www.apple.com/newsroom/"
+        ],
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
       },
       "tier": "T1",
       "owner_entity_id": "apple",
       "participation_mode": "editorial",
       "interval_minutes": 120,
-      "tags": ["官方", "海外"],
-      "site_fulltext": false,
+      "tags": [
+        "官方",
+        "海外"
+      ],
+      "site_fulltext": true,
       "syndicate_fulltext": false
     },
     {
@@ -92,14 +123,20 @@
       "kind": "rss",
       "config": {
         "feedUrl": "https://9to5mac.com/feed/",
-        "_aihot": { "initialBackfillLimit": 8 }
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
       },
       "tier": "T2",
       "owner_entity_id": null,
       "participation_mode": "editorial",
       "interval_minutes": 60,
-      "tags": ["媒体", "苹果", "海外"],
-      "site_fulltext": false,
+      "tags": [
+        "媒体",
+        "苹果",
+        "海外"
+      ],
+      "site_fulltext": true,
       "syndicate_fulltext": false
     },
     {
@@ -108,14 +145,21 @@
       "kind": "rss",
       "config": {
         "feedUrl": "https://www.macrumors.com/macrumors.xml",
-        "_aihot": { "initialBackfillLimit": 8 }
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
       },
       "tier": "T2",
       "owner_entity_id": null,
       "participation_mode": "editorial",
       "interval_minutes": 60,
-      "tags": ["媒体", "苹果", "爆料", "海外"],
-      "site_fulltext": false,
+      "tags": [
+        "媒体",
+        "苹果",
+        "爆料",
+        "海外"
+      ],
+      "site_fulltext": true,
       "syndicate_fulltext": false
     },
     {
@@ -124,14 +168,20 @@
       "kind": "rss",
       "config": {
         "feedUrl": "https://www.theverge.com/rss/index.xml",
-        "_aihot": { "initialBackfillLimit": 8 }
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
       },
       "tier": "T2",
       "owner_entity_id": null,
       "participation_mode": "editorial",
       "interval_minutes": 60,
-      "tags": ["媒体", "海外", "综合科技"],
-      "site_fulltext": false,
+      "tags": [
+        "媒体",
+        "海外",
+        "综合科技"
+      ],
+      "site_fulltext": true,
       "syndicate_fulltext": false
     },
     {
@@ -140,14 +190,20 @@
       "kind": "rss",
       "config": {
         "feedUrl": "https://www.cnet.com/rss/news/",
-        "_aihot": { "initialBackfillLimit": 8 }
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
       },
       "tier": "T2",
       "owner_entity_id": null,
       "participation_mode": "editorial",
       "interval_minutes": 60,
-      "tags": ["媒体", "海外", "评测"],
-      "site_fulltext": false,
+      "tags": [
+        "媒体",
+        "海外",
+        "评测"
+      ],
+      "site_fulltext": true,
       "syndicate_fulltext": false
     },
     {
@@ -156,14 +212,20 @@
       "kind": "rss",
       "config": {
         "feedUrl": "https://www.androidauthority.com/feed/",
-        "_aihot": { "initialBackfillLimit": 8 }
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
       },
       "tier": "T2",
       "owner_entity_id": null,
       "participation_mode": "editorial",
       "interval_minutes": 60,
-      "tags": ["媒体", "安卓", "海外"],
-      "site_fulltext": false,
+      "tags": [
+        "媒体",
+        "安卓",
+        "海外"
+      ],
+      "site_fulltext": true,
       "syndicate_fulltext": false
     },
     {
@@ -172,14 +234,21 @@
       "kind": "rss",
       "config": {
         "feedUrl": "https://www.gsmarena.com/rss-news-reviews.php3",
-        "_aihot": { "initialBackfillLimit": 8 }
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
       },
       "tier": "T2",
       "owner_entity_id": null,
       "participation_mode": "editorial",
       "interval_minutes": 120,
-      "tags": ["媒体", "手机", "海外", "参数"],
-      "site_fulltext": false,
+      "tags": [
+        "媒体",
+        "手机",
+        "海外",
+        "参数"
+      ],
+      "site_fulltext": true,
       "syndicate_fulltext": false
     },
     {
@@ -188,14 +257,21 @@
       "kind": "rss",
       "config": {
         "feedUrl": "https://www.tomshardware.com/feeds/all",
-        "_aihot": { "initialBackfillLimit": 8 }
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
       },
       "tier": "T2",
       "owner_entity_id": null,
       "participation_mode": "editorial",
       "interval_minutes": 120,
-      "tags": ["媒体", "硬件", "海外", "DIY"],
-      "site_fulltext": false,
+      "tags": [
+        "媒体",
+        "硬件",
+        "海外",
+        "DIY"
+      ],
+      "site_fulltext": true,
       "syndicate_fulltext": false
     }
   ]
