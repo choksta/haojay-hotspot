@@ -14,8 +14,14 @@ services:
       PROXY_HOST: "0.0.0.0"
     expose:
       - "8317"
+    ports:
+      - "127.0.0.1:8317:8317"
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8317/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 30s
       timeout: 5s
       retries: 3
+
+  db:
+    ports:
+      - "127.0.0.1:5432:5432"
