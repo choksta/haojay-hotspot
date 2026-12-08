@@ -12,6 +12,12 @@ services:
       OPENCODE_BASE_URL: ${OPENCODE_BASE_URL:-https://opencode.ai/inference/go/openai/v1}
       PROXY_PORT: "8317"
       PROXY_HOST: "0.0.0.0"
+      USAGE_LOG_DIR: /app/logs
+      USAGE_DAILY_LIMIT: "5"
+    mem_limit: 128m
+    memswap_limit: 512m
+    volumes:
+      - /root/haojay-proxy-logs:/app/logs
     expose:
       - "8317"
     ports:

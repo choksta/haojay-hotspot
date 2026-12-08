@@ -25,6 +25,8 @@ x-backend: &backend
 
 services:
   db:
+    mem_limit: 512m
+    memswap_limit: 1200m
     image: postgres:17-alpine
     restart: unless-stopped
     environment:
@@ -46,8 +48,10 @@ services:
     command: ["sh", "-c", "node scripts/migrate.ts && node scripts/seed.ts"]
 
   api:
+    mem_limit: 640m
+    memswap_limit: 1400m
     <<: *backend
-    command: ["node", "apps/api/src/main.ts"]
+    command: ["node", "--max-old-space-size=512", "apps/api/src/main.ts"]
     environment:
       <<: *backend-env
       API_HOST: 0.0.0.0
@@ -57,8 +61,10 @@ services:
         condition: service_completed_successfully
 
   worker:
+    mem_limit: 768m
+    memswap_limit: 1600m
     <<: *backend
-    command: ["node", "apps/worker/src/main.ts"]
+    command: ["node", "--max-old-space-size=640", "apps/worker/src/main.ts"]
     # Let the worker drain backups and paid calls (STOP_TIMEOUT_MS, 470 s), then close its database.
     # Docker sends SIGTERM to the worker first; after this window it kills the remaining processes.
     stop_grace_period: 515s
@@ -67,8 +73,10 @@ services:
         condition: service_completed_successfully
 
   web:
+    mem_limit: 384m
+    memswap_limit: 1g
     <<: *app
-    command: ["node", "apps/web/server.ts"]
+    command: ["node", "--max-old-space-size=256", "apps/web/server.ts"]
     # SSR reads the API over HTTP; backend credentials and stored files stay in api/worker.
     environment:
       NODE_ENV: production

@@ -325,12 +325,16 @@ export async function composeDueReports(now = new Date(), limit = 8): Promise<{ 
   // Weeklies and monthlies sum up dailies: a period that ended before the site's first daily has nothing to sum
   // up and is not due (a site started mid-month would otherwise fail that month's issue on every run).
   const [{ first: firstDaily }] = await sql<{ first: string | null }[]>`SELECT min(key) AS first FROM reports WHERE kind = 'daily'`;
+  // A daily window that closed before the site collected anything has nothing to judge and would fail on every
+  // catch-up run. Skip those pre-launch windows (the site may start mid-day, so compare against first data).
+  const [{ firstData }] = await sql<{ firstData: Date | null }[]>`SELECT min(created_at) AS "firstData" FROM articles`;
   kinds: for (const k of kinds) {
     const have = new Set((await sql<{ key: string }[]>`SELECT key FROM reports WHERE kind = ${k.kind}`).map((r) => r.key));
     const first = [...have].sort()[0] ?? k.due;
     for (let key = first; key <= k.due; key = k.next(key)) {
       if (have.has(key)) continue;
       if (k.kind !== "daily" && (!firstDaily || k.end(key) < firstDaily)) continue;
+      if (k.kind === "daily" && firstData && beijingAt(key, EDITION_TIMES.daily).getTime() <= firstData.getTime()) continue;
       if (shutdownSignal.signal.aborted || generated.length >= limit) break kinds;
       try {
         if (await k.compose(key) !== null) generated.push(`${k.kind}:${key}`);
